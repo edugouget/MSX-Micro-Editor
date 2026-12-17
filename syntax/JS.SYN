@@ -1,0 +1,10 @@
+# MICRO syntax file: JavaScript
+filetype: javascript
+detect: js json
+comment: //
+block: /* */
+string: "'`
+escape: \
+statement: break case catch class const continue debugger default delete do else export extends finally for function if import in instanceof let new return super switch this throw try typeof var void while with yield async await of
+type: Array Object String Number Boolean Math JSON Date console document window
+constant: true false null undefined NaN Infinity

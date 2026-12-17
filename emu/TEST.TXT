@@ -1,0 +1,3 @@
+Hello MSX world!
+	indented line
+Third line of text

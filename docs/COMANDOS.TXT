@@ -1,0 +1,224 @@
+MICRO - Manual da barra de comandos (Ctrl-E)
+
+Para ler este manual dentro do editor: Ctrl-E, help comandos, RETURN.
+Setas para cima/baixo rolam o texto; CTRL+setas rolam uma página.
+
+Como usar a barra de comandos:
+  Ctrl-E abre a barra na última linha da tela, com o sinal ">".
+  Digite o comando e tecle RETURN para executar, ou ESC para desistir.
+  BS ou seta para a esquerda apagam o último caractere digitado.
+  CTRL+SELECT apaga a linha inteira.
+  Cabem até 78 caracteres. Nos nomes de comandos e opções, maiúsculas e
+  minúsculas são iguais: SAVE, Save e save fazem a mesma coisa.
+  A resposta do comando (ou o erro) aparece na última linha da tela.
+
+Argumentos e aspas:
+  Os argumentos são separados por espaços. Um argumento com espaços vai
+  entre aspas simples ou duplas:
+      replace 'bom dia' 'boa tarde'
+  Para usar uma aspa dentro do texto, envolva-o com a outra aspa:
+      replace "d'agua" "da agua"
+  (com as teclas mortas ligadas, o ' depois do d vira acento: desligue-as
+  com Ctrl-T antes de abrir a barra e ligue de novo depois; veja abaixo)
+  Um comando aceita no máximo 3 argumentos depois do nome.
+
+Acentos na barra de comandos (teclas mortas ligadas, "DK" no status):
+  ` ^ ~ seguidos de uma letra viram letra acentuada: ^e = ê, ~a = ã.
+  ' e " só são acentos logo depois de uma letra; depois de um espaço
+  são aspas comuns. Assim, para digitar   replace 'acao' 'ação'
+  tecle:                                  replace 'acao' 'a'c~ao'
+  Acento seguido de espaço digita o acento e o espaço.
+  Para digitar ' ou " logo depois de uma letra (d'agua), tecle Ctrl-T
+  antes do Ctrl-E para desligar as teclas mortas, e Ctrl-T de novo depois.
+  Teclado japonês (Turbo-R): ' = SHIFT+7, " = SHIFT+2, ~ = SHIFT+^,
+  ` = SHIFT+@.
+  Limitação: a barra guarda o texto no código do MSX, então as maiúsculas
+  que o MSX não tem (A, E, I, O, U com acento agudo, grave ou circunflexo)
+  viram a letra sem acento. No texto do arquivo elas funcionam normalmente.
+
+-------------------------------------------------------------------------
+ARQUIVOS
+-------------------------------------------------------------------------
+
+save:
+  Grava o arquivo atual. Num buffer novo, sem nome, pergunta o nome.
+  Mantém a codificação e o fim de linha do arquivo (veja "set").
+  Atalhos: w, ou Ctrl-S fora da barra.
+
+save NOME:
+  Grava com outro nome ("salvar como"). Daí em diante o arquivo passa a
+  se chamar NOME, e o destaque de sintaxe é escolhido de novo pela
+  extensão. NOME pode ter unidade e diretório:
+      save CARTA.TXT
+      save B:\TEXTOS\CARTA.TXT
+
+open NOME:
+  Abre outro arquivo. Se o atual tem mudanças não gravadas, pergunta
+      Save changes to ARQUIVO before closing? (y,n,esc)
+  y grava e abre, n descarta as mudanças e abre, ESC cancela.
+  Se NOME não existe, começa um arquivo novo com esse nome ("New file");
+  ele só é criado no disco ao gravar.
+  Atalhos: o NOME, ou Ctrl-O fora da barra.
+  A codificação é detectada ao abrir (msx, utf-8, cp1252, utf-16).
+
+quit:
+  Sai do editor. Se há mudanças, faz a mesma pergunta do open.
+  Atalhos: q, ou Ctrl-Q fora da barra.
+
+-------------------------------------------------------------------------
+NAVEGAÇÃO
+-------------------------------------------------------------------------
+
+goto N:
+  Vai para o começo da linha N (a primeira linha é a 1).
+  Um número maior que o total de linhas leva à última linha.
+      goto 120
+N:
+  Só o número também funciona:
+      120
+  Atalho fora da barra: Ctrl-L.
+
+-------------------------------------------------------------------------
+SUBSTITUIR
+-------------------------------------------------------------------------
+
+replace 'busca' 'novo':
+  Procura 'busca' desde o começo do arquivo. Em cada ocorrência o texto
+  fica marcado e a pergunta é
+      Perform replacement (y,n,esc,!)?
+    y    substitui e vai para a próxima ocorrência
+    n    pula esta ocorrência
+    !    substitui esta e todas as seguintes, sem perguntar
+    ESC  para (o que já foi trocado fica trocado)
+  No fim aparece quantas trocas foram feitas: "4 replacements made".
+
+replace 'busca' 'novo' -a:
+  Troca todas as ocorrências sem perguntar.
+
+replaceall 'busca' 'novo':
+  O mesmo que replace com -a.
+
+Detalhes da substituição:
+  A busca diferencia maiúsculas de minúsculas e não tem curingas.
+  'novo' pode ser vazio para apagar as ocorrências:
+      replaceall ' ;' ''
+  Não é possível buscar ou inserir uma quebra de linha.
+  Um único Ctrl-Z desfaz a substituição inteira.
+  Sem aspas, cada argumento termina no primeiro espaço:
+      replace foo bar
+  Para buscar sem substituir use Ctrl-F (fora da barra); Ctrl-N e Ctrl-P
+  vão para a próxima e para a anterior.
+
+-------------------------------------------------------------------------
+OPÇÕES (set)
+-------------------------------------------------------------------------
+
+Formato:
+  set OPÇÃO VALOR
+  Para on também vale true; qualquer outro valor desliga.
+  As opções valem até sair do editor. Para torná-las permanentes, use a
+  variável de ambiente MICRO (no fim deste manual).
+
+set tabsize N:
+  Largura da tabulação na tela, de 1 a 16. Padrão: 4.
+  O arquivo continua com o caractere TAB; só a exibição muda.
+      set tabsize 8
+
+set ruler on|off:
+  Mostra ou esconde os números de linha. Padrão: on.
+  Atalho fora da barra: Ctrl-R.
+
+set autoindent on|off:
+  Com on, a linha nova criada com RETURN começa com o mesmo recuo
+  (espaços e TABs) da linha anterior. Padrão: on.
+
+set fileformat dos|unix:
+  Fim de linha usado ao gravar: dos = CR LF (MSX-DOS, Windows),
+  unix = só LF (Linux, macOS). Ao abrir, o formato do arquivo é
+  detectado e mostrado na barra de status. Marca o arquivo como
+  modificado; a mudança vale na próxima gravação.
+
+set encoding NOME:
+  Codificação usada na próxima gravação. O texto na tela não muda.
+    msx                          conjunto de caracteres do MSX
+    utf-8 ou utf8                UTF-8 (Linux, web, Windows moderno)
+    cp1252, ansi, windows-1252   Bloco de Notas "ANSI"
+      ou latin1
+    utf-16 ou utf-16le           Bloco de Notas "Unicode"
+    utf-16be                     UTF-16 big-endian
+  Ao converter para msx ou cp1252, caracteres que não existem no destino
+  são aproximados ou viram "?", e a mensagem diz quantos:
+      Saved CARTA.TXT (3 chars approximated in msx)
+  Exemplo, para levar um texto do MSX para o Windows:
+      set encoding cp1252
+      save CARTA.TXT
+
+set deadkeys on|off:
+  Liga ou desliga as teclas mortas (acentos). Padrão: on.
+  Atalho fora da barra: Ctrl-T.
+
+set filetype NOME:
+  Usa o destaque de sintaxe de \MICRO\SYNTAX\NOME.SYN, qualquer que seja
+  a extensão do arquivo:
+      set filetype c
+      set filetype bas
+  Incluídos: asm, bas, bat, c, js, md, pas, py, syn.
+set filetype off:
+  Desliga o destaque de sintaxe.
+set syntax NOME|off:
+  O mesmo que set filetype.
+
+-------------------------------------------------------------------------
+AJUDA
+-------------------------------------------------------------------------
+
+help:
+  Mostra a ajuda geral (o mesmo que Ctrl-G).
+help comandos:
+  Mostra este manual. help NOME mostra o arquivo \MICRO\NOME.HLP.
+
+-------------------------------------------------------------------------
+OPÇÕES PERMANENTES: A VARIÁVEL MICRO
+-------------------------------------------------------------------------
+
+Variável MICRO:
+  O MICRO lê a variável de ambiente MICRO ao iniciar. Cada parte,
+  separada por ";", é um comando set sem a palavra "set":
+      SET MICRO=tabsize 8;deadkeys off;encoding cp1252
+  Coloque essa linha no AUTOEXEC.BAT para valer sempre.
+  Na variável, encoding define a codificação de arquivos novos e de
+  arquivos de 8 bits ambíguos (por exemplo, encoding cp1252 faz um texto
+  sem códigos gráficos do MSX ser lido como do Windows).
+
+-------------------------------------------------------------------------
+MENSAGENS
+-------------------------------------------------------------------------
+
+Mensagens de erro:
+  Unknown command: X          o comando X não existe
+  Unknown option              opção do set desconhecida
+  Usage: ...                  faltam argumentos; mostra o formato certo
+  Invalid line number         goto com algo que não é um número, ou 0
+  Invalid tabsize             tabsize fora de 1 a 16
+  Encodings: ...              nome de codificação inválido
+  Syntax file not found: ...  não há NOME.SYN em \MICRO\SYNTAX
+  Help file not found: ...    não há NOME.HLP em \MICRO
+  File too large: ...         o arquivo passa de 65280 bytes de texto
+  Save: ... / Open: ...       erro do MSX-DOS (disco cheio, protegido...)
+
+-------------------------------------------------------------------------
+RESUMO
+-------------------------------------------------------------------------
+
+Comandos:
+  save [NOME]   w [NOME]         grava (com NOME: grava como)
+  open NOME     o NOME           abre
+  quit          q                sai
+  goto N        N                vai para a linha N
+  replace 'busca' 'novo' [-a]    substitui, perguntando (ou todas, com -a)
+  replaceall 'busca' 'novo'      substitui todas
+  set tabsize 1..16              set ruler on|off
+  set autoindent on|off          set fileformat dos|unix
+  set encoding msx|utf-8|cp1252|utf-16|utf-16be
+  set deadkeys on|off            set filetype NOME|off
+  help [comandos]

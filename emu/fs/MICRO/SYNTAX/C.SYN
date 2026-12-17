@@ -1,0 +1,14 @@
+# MICRO syntax file: C / C++
+# keys: filetype detect ignorecase comment block blockstring string escape
+#       preproc numberprefix wordchars statement type constant special
+filetype: c
+detect: c h cpp hpp cc cxx
+comment: //
+block: /* */
+string: "'
+escape: \
+preproc: #
+statement: if else for while do switch case default break continue return goto sizeof typedef struct union enum extern static const volatile register inline auto asm __asm __endasm
+statement: class public private protected new delete this template namespace using try catch throw virtual operator friend
+type: void char short int long float double signed unsigned bool u8 u16 u32 i8 i16 i32 size_t uint8_t uint16_t uint32_t int8_t int16_t int32_t FILE
+constant: NULL true false TRUE FALSE EOF nullptr

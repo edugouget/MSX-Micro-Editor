@@ -1,0 +1,2 @@
+10 PRINT "MSX"
+20 GOTO 99!

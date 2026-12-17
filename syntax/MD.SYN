@@ -1,0 +1,5 @@
+# MICRO syntax file: Markdown
+filetype: markdown
+detect: md
+preproc: #
+string: `

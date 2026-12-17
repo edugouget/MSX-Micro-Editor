@@ -1,0 +1,9 @@
+# MICRO syntax file: MSX-DOS batch files
+filetype: batch
+detect: bat
+ignorecase: yes
+comment: REM
+string: "
+wordchars: %_
+statement: if not exist goto echo pause set path alias ver cls cd chdir md mkdir rd rmdir copy del erase ren rename type dir mode reboot exit for in do call
+special: on off errorlevel

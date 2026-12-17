@@ -1,0 +1,6 @@
+# MICRO syntax file: syntax files themselves
+filetype: syntax
+detect: syn
+comment: #
+statement: filetype: detect: ignorecase: comment: block: blockstring: string: escape: preproc: numberprefix: wordchars: statement: type: constant: special:
+wordchars: :

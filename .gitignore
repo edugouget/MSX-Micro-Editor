@@ -1,0 +1,31 @@
+# build output (dist/MICRO.COM is the released binary)
+src/*.rel
+src/*.lst
+src/*.sym
+src/*.asm
+src/*.map
+src/*.noi
+src/*.lk
+src/*.ihx
+src/*.full
+src/MICRO.COM
+
+# test runs
+emu/out/
+emu/log.txt
+emu/out1.txt
+emu/probe*.txt
+emu/*.png
+emu/fs/TEST.TXT
+emu/fs/*B.TXT
+emu/fs/U8M.TXT
+emu/fs/DK2.TXT
+
+# third-party files used only in local experiments
+emu/hd.dsk
+emu/Nextor-*.ROM
+emu/dos/
+
+# disk images with the MSX-DOS 2 system files (not redistributable)
+*.dsk
+*.DSK

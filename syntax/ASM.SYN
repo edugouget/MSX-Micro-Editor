@@ -1,0 +1,11 @@
+# MICRO syntax file: Z80 assembler
+filetype: asm
+detect: asm s z80 mac gen inc
+ignorecase: yes
+comment: ;
+string: "'
+numberprefix: $#&%
+wordchars: .$'
+statement: ld push pop ex exx ldi ldir ldd lddr cpi cpir cpd cpdr add adc sub sbc and or xor cp inc dec daa cpl neg ccf scf nop halt di ei im rlca rla rrca rra rlc rl rrc rr sla sra sll srl rld rrd bit set res jp jr djnz call ret reti retn rst in ini inir ind indr out outi otir outd otdr
+type: a b c d e h l f i r af bc de hl ix iy sp ixh ixl iyh iyl nz z nc po pe p m
+special: org equ defb defw defs defm db dw ds dm end include incbin macro endm if else endif public extern .org .area .globl .module .db .dw .ds .ascii .asciz .include .equ .byte .word .rept .endm .macro .if .else .endif .phase .dephase

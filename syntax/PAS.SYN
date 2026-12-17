@@ -1,0 +1,11 @@
+# MICRO syntax file: Pascal (Turbo Pascal)
+filetype: pascal
+detect: pas pp inc
+ignorecase: yes
+comment: //
+block: { }
+block: (* *)
+string: '
+statement: program unit uses interface implementation begin end if then else case of for to downto do while repeat until with goto label const type var procedure function forward external inline and or not xor div mod shl shr in nil exit halt
+type: integer byte word real boolean char string text file array record set pointer longint shortint
+constant: true false maxint

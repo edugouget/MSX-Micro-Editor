@@ -1,0 +1,70 @@
+MICRO for MSX2 - SCREEN 7 text editor with syntax highlighting
+
+Usage from MSX-DOS 2:  MICRO [file]
+Inspired by micro (micro-editor.github.io): same keys, status line and command bar.
+
+Keys:
+  Ctrl-Q quit             Ctrl-S save             Ctrl-O open file
+  Ctrl-E command bar      Ctrl-G this help        Ctrl-R line numbers
+  Ctrl-F find             Ctrl-N find next        Ctrl-P find previous
+  Ctrl-Z undo             Ctrl-Y redo             Ctrl-L go to line
+  Ctrl-C copy (or line)   Ctrl-X cut (or line)    Ctrl-V paste
+  Ctrl-K cut line         Ctrl-D duplicate line   Ctrl-A select all
+  Ctrl-T dead keys on/off
+
+  SHIFT+arrows select text     CTRL+Left/Right word     CTRL+Up/Down page
+  HOME start of line           SHIFT+HOME end of line   INS insert/overwrite
+  SELECT start/stop a selection mark                    ESC clear selection
+  GRAPH+key types the MSX graphic characters
+
+Accents (dead keys, on by default, "DK" in the status line):
+  type the accent, then the letter:   ' ` ^ ~ "  then a e i o u n c ...
+    'a=†  `a=Ö  ^e=à  ~a=±  ~o=µ  "u=Å  'c=á  'E=ê
+  accent + space types the accent itself; the accent twice types both.
+  On the command bar ' and " are accents only after a letter, so
+    replace 'acao' 'a'c~ao'  types  replace 'acao' 'aá±o'
+
+Commands (Ctrl-E):
+  (manual in Portuguese: Ctrl-E, help comandos)
+  save [file]    open file    quit    goto N    help    N (go to line N)
+  replace 'search' 'value' [-a]       replaceall 'search' 'value'
+  set tabsize N                       set ruler on|off
+  set autoindent on|off               set fileformat dos|unix
+  set encoding utf-8|msx|cp1252|utf-16|utf-16be
+  set filetype NAME|off               set deadkeys on|off
+
+Character sets:
+  Text is kept in memory as UTF-8. A file is opened as
+    UTF-16 (LE/BE)  when it starts with a UTF-16 BOM (Windows "Unicode"),
+    UTF-8           when it has a BOM or valid UTF-8 sequences,
+    cp1252          (Windows Notepad "ANSI", ISO-8859-1) when its accents
+                    look like Windows ones,
+    msx             otherwise (MSX character set and GRAPH characters).
+  The file is saved in the same encoding ("set encoding" changes it).
+  Characters the font cannot show appear as a coloured '?'.
+  MICRO.FNT (next to MICRO.COM) is the international MSX font, used
+  instead of the ROM font (a Japanese Turbo-R has no accented letters);
+  MICRO adds the accented capitals that the MSX font lacks.
+
+Environment variable MICRO: options run at start, separated by ';'
+  SET MICRO=deadkeys off;encoding cp1252;tabsize 4
+  ("encoding" there is the default for new files and unclear ones).
+
+Syntax highlighting:
+  Syntax files are in the SYNTAX directory next to MICRO.COM
+  (\MICRO\SYNTAX\*.SYN). The file is chosen by the extension listed in
+  its "detect:" line, or with "set filetype NAME" (NAME.SYN).
+  Each line of a .SYN file is "key: value":
+    filetype: name           detect: ext ext ...     ignorecase: yes
+    comment: // ;            block: /* */            blockstring: """ """
+    string: "'               escape: \               preproc: #
+    numberprefix: $&         wordchars: $.
+    statement: words...      type: words...
+    constant: words...       special: words...
+
+Status line: file name, + if modified, (line,column), file type,
+  line format (dos/unix), encoding, DK (dead keys) and INS/OVR mode.
+
+Memory: MICRO needs MSX-DOS 2 and a memory mapper of 512 KB or more;
+  it uses 224 KB of it: text up to 65280 bytes, clipboard 32000 bytes,
+  undo log 32000 bytes, this help and the screen.
