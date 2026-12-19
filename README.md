@@ -27,7 +27,8 @@ em C + assembly Z80. Esta versão:
 | `dist/MICRO.COM` | O executável |
 | `dist/MICRO.HLP` | Texto da ajuda (`Ctrl-G` no editor e `HELP MICRO` no DOS) |
 | `dist/COMANDOS.HLP` | Manual dos comandos do `Ctrl-E`, em português (`help comandos` no editor) |
-| `docs/COMANDOS.TXT` | O mesmo manual em UTF-8, para ler no PC |
+| `dist/COMMANDS.HLP` | O mesmo manual em inglês (`help commands`) |
+| `docs/COMANDOS.TXT`, `docs/COMMANDS.TXT` | Os manuais em UTF-8, para ler no PC; `tools/txt2hlp.py` gera os `.HLP` a partir deles |
 | `dist/MICRO.FNT` | Fonte internacional do MSX (a do C-BIOS, licença BSD) |
 | `dist/FONT.TXT` | Aviso de copyright e licença da fonte |
 | `dist/screenshot-*.png` | Capturas (C com seleção, BASIC, Assembly, Pascal, charset MSX, ajuda, replace, acentos) |
@@ -43,6 +44,7 @@ Conteúdo do disco depois do `mkdisk.sh`:
 \MICRO\MICRO.COM          o executável
 \MICRO\MICRO.HLP          ajuda (Ctrl-G)
 \MICRO\COMANDOS.HLP       manual dos comandos do Ctrl-E (help comandos)
+\MICRO\COMMANDS.HLP       o mesmo manual em inglês (help commands)
 \MICRO\MICRO.FNT          fonte internacional (opcional: sem ela usa a fonte da ROM)
 \MICRO\FONT.TXT           licença da fonte
 \MICRO\SYNTAX\*.SYN       arquivos de sintaxe (C, ASM, BAS, PAS, PY, BAT, JS, MD, SYN)
@@ -84,11 +86,12 @@ existir, usa `\MICRO\`.
 
 ### Comandos (`Ctrl-E`)
 
-O manual completo, em português, está em [`docs/COMANDOS.TXT`](docs/COMANDOS.TXT) e
-dentro do editor: `Ctrl-E`, `help comandos`. Resumo:
+O manual completo está em [`docs/COMANDOS.TXT`](docs/COMANDOS.TXT) (português) e
+[`docs/COMMANDS.TXT`](docs/COMMANDS.TXT) (inglês), e dentro do editor: `Ctrl-E`,
+`help comandos` ou `help commands`. Resumo:
 
 ```
-save [arquivo]       open arquivo        quit        goto N   (ou só N)       help [comandos]
+save [arquivo]       open arquivo        quit        goto N   (ou só N)       help [comandos|commands]
 replace 'busca' 'valor' [-a]     (pergunta y/n/esc/! em cada ocorrência)
 replaceall 'busca' 'valor'
 set tabsize N            set ruler on|off           set autoindent on|off

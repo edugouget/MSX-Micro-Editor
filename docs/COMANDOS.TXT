@@ -2,6 +2,7 @@ MICRO - Manual da barra de comandos (Ctrl-E)
 
 Para ler este manual dentro do editor: Ctrl-E, help comandos, RETURN.
 Setas para cima/baixo rolam o texto; CTRL+setas rolam uma página.
+(Versão em inglês: help commands)
 
 Como usar a barra de comandos:
   Ctrl-E abre a barra na última linha da tela, com o sinal ">".
@@ -175,7 +176,8 @@ AJUDA
 help:
   Mostra a ajuda geral (o mesmo que Ctrl-G).
 help comandos:
-  Mostra este manual. help NOME mostra o arquivo \MICRO\NOME.HLP.
+  Mostra este manual (help commands mostra em inglês).
+  help NOME mostra o arquivo \MICRO\NOME.HLP.
 
 -------------------------------------------------------------------------
 OPÇÕES PERMANENTES: A VARIÁVEL MICRO
@@ -221,4 +223,4 @@ Comandos:
   set autoindent on|off          set fileformat dos|unix
   set encoding msx|utf-8|cp1252|utf-16|utf-16be
   set deadkeys on|off            set filetype NOME|off
-  help [comandos]
+  help [comandos|commands]

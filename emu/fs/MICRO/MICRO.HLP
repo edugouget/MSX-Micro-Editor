@@ -25,7 +25,7 @@ Accents (dead keys, on by default, "DK" in the status line):
     replace 'acao' 'a'c~ao'  types  replace 'acao' 'a‡±o'
 
 Commands (Ctrl-E):
-  (manual in Portuguese: Ctrl-E, help comandos)
+  (full manual: Ctrl-E, help commands; in Portuguese: help comandos)
   save [file]    open file    quit    goto N    help    N (go to line N)
   replace 'search' 'value' [-a]       replaceall 'search' 'value'
   set tabsize N                       set ruler on|off

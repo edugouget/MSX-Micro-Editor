@@ -1,0 +1,230 @@
+MICRO - Command bar manual (Ctrl-E)
+
+To read this manual inside the editor: Ctrl-E, help commands, RETURN.
+Up/Down arrows scroll the text; CTRL+arrows scroll one page.
+(Portuguese version: help comandos)
+
+Using the command bar:
+  Ctrl-E opens the bar on the last line of the screen, with a ">" sign.
+  Type the command and press RETURN to run it, or ESC to cancel.
+  BS or the left arrow delete the last character typed.
+  CTRL+SELECT clears the whole line.
+  Up to 78 characters fit. Command and option names are not case
+  sensitive: SAVE, Save and save do the same thing.
+  The command's reply (or error) appears on the last line of the screen.
+
+Arguments and quotes:
+  Arguments are separated by spaces. An argument that contains spaces
+  goes between single or double quotes:
+      replace 'good morning' 'good afternoon'
+  To use a quote inside the text, wrap it in the other kind of quote:
+      replace "don't" "do not"
+  A command takes at most 3 arguments after its name.
+
+Accents on the command bar (dead keys on, "DK" in the status line):
+  ` ^ ~ followed by a letter give an accented letter: ^e = ê, ~n = ñ.
+  ' and " are accents only right after a letter; after a space they are
+  plain quotes. So, to type      replace 'cafe' 'café'
+  press:                         replace 'cafe' 'caf'e'
+  An accent followed by a space types the accent and the space.
+  A quote after a letter combines with the next letter when that letter
+  takes the accent: "o'clock" becomes "oçlock", because 'c gives ç.
+  To type ' or " right after a letter, press Ctrl-T
+  before Ctrl-E to turn the dead keys off, and Ctrl-T again afterwards.
+  ("don't" is fine: 't is not an accented letter, so both are typed.)
+  Japanese keyboard (Turbo-R): ' = SHIFT+7, " = SHIFT+2, ~ = SHIFT+^,
+  ` = SHIFT+@.
+  Limitation: the bar keeps its text in the MSX character set, so the
+  capitals that the MSX font lacks (A, E, I, O, U with acute, grave or
+  circumflex accent) lose their accent there. In the file's text they
+  work normally.
+
+-------------------------------------------------------------------------
+FILES
+-------------------------------------------------------------------------
+
+save:
+  Saves the current file. In a new buffer with no name, asks for one.
+  Keeps the file's encoding and line endings (see "set").
+  Shortcuts: w, or Ctrl-S outside the bar.
+
+save NAME:
+  Saves under another name ("save as"). From then on the file is called
+  NAME, and the syntax highlighting is chosen again from the extension.
+  NAME may include a drive and a directory:
+      save LETTER.TXT
+      save B:\TEXTS\LETTER.TXT
+
+open NAME:
+  Opens another file. If the current one has unsaved changes, it asks
+      Save changes to FILE before closing? (y,n,esc)
+  y saves and opens, n discards the changes and opens, ESC cancels.
+  If NAME does not exist, a new file with that name is started
+  ("New file"); it is only created on disk when you save it.
+  Shortcuts: o NAME, or Ctrl-O outside the bar.
+  The encoding is detected on opening (msx, utf-8, cp1252, utf-16).
+
+quit:
+  Leaves the editor. If there are changes, asks the same question as
+  open.
+  Shortcuts: q, or Ctrl-Q outside the bar.
+
+-------------------------------------------------------------------------
+NAVIGATION
+-------------------------------------------------------------------------
+
+goto N:
+  Goes to the start of line N (the first line is 1).
+  A number larger than the number of lines goes to the last line.
+      goto 120
+N:
+  The number alone works too:
+      120
+  Shortcut outside the bar: Ctrl-L.
+
+-------------------------------------------------------------------------
+REPLACE
+-------------------------------------------------------------------------
+
+replace 'search' 'value':
+  Looks for 'search' from the start of the file. At each match the text
+  is selected and the question is
+      Perform replacement (y,n,esc,!)?
+    y    replace it and go to the next match
+    n    skip this match
+    !    replace this one and all the following ones without asking
+    ESC  stop (what was already replaced stays replaced)
+  At the end the number of replacements is shown: "4 replacements made".
+
+replace 'search' 'value' -a:
+  Replaces every match without asking.
+
+replaceall 'search' 'value':
+  The same as replace with -a.
+
+Replacement details:
+  The search is case sensitive and has no wildcards.
+  'value' may be empty, to delete the matches:
+      replaceall ' ;' ''
+  A line break cannot be searched for or inserted.
+  A single Ctrl-Z undoes the whole replacement.
+  Without quotes, each argument ends at the first space:
+      replace foo bar
+  To search without replacing use Ctrl-F (outside the bar); Ctrl-N and
+  Ctrl-P go to the next and the previous match.
+
+-------------------------------------------------------------------------
+OPTIONS (set)
+-------------------------------------------------------------------------
+
+Format:
+  set OPTION VALUE
+  For on, true also works; any other value turns the option off.
+  Options last until you leave the editor. To make them permanent, use
+  the MICRO environment variable (at the end of this manual).
+
+set tabsize N:
+  Tab width on screen, from 1 to 16. Default: 4.
+  The file keeps the TAB character; only the display changes.
+      set tabsize 8
+
+set ruler on|off:
+  Shows or hides the line numbers. Default: on.
+  Shortcut outside the bar: Ctrl-R.
+
+set autoindent on|off:
+  When on, a new line made with RETURN starts with the same indentation
+  (spaces and TABs) as the line above. Default: on.
+
+set fileformat dos|unix:
+  Line ending used when saving: dos = CR LF (MSX-DOS, Windows),
+  unix = LF only (Linux, macOS). On opening, the file's format is
+  detected and shown in the status line. Marks the file as modified;
+  the change takes effect on the next save.
+
+set encoding NAME:
+  Encoding used on the next save. The text on screen does not change.
+    msx                          MSX character set
+    utf-8 or utf8                UTF-8 (Linux, the web, modern Windows)
+    cp1252, ansi, windows-1252   Windows Notepad "ANSI"
+      or latin1
+    utf-16 or utf-16le           Windows Notepad "Unicode"
+    utf-16be                     UTF-16 big-endian
+  When converting to msx or cp1252, characters that do not exist in the
+  target are approximated or become "?", and the message says how many:
+      Saved LETTER.TXT (3 chars approximated in msx)
+  Example, to take a text from the MSX to Windows:
+      set encoding cp1252
+      save LETTER.TXT
+
+set deadkeys on|off:
+  Turns the dead keys (accents) on or off. Default: on.
+  Shortcut outside the bar: Ctrl-T.
+
+set filetype NAME:
+  Uses the syntax highlighting in \MICRO\SYNTAX\NAME.SYN, whatever the
+  file's extension:
+      set filetype c
+      set filetype bas
+  Included: asm, bas, bat, c, js, md, pas, py, syn.
+set filetype off:
+  Turns syntax highlighting off.
+set syntax NAME|off:
+  The same as set filetype.
+
+-------------------------------------------------------------------------
+HELP
+-------------------------------------------------------------------------
+
+help:
+  Shows the general help (the same as Ctrl-G).
+help commands:
+  Shows this manual (help comandos shows it in Portuguese).
+  help NAME shows the file \MICRO\NAME.HLP.
+
+-------------------------------------------------------------------------
+PERMANENT OPTIONS: THE MICRO VARIABLE
+-------------------------------------------------------------------------
+
+MICRO variable:
+  MICRO reads the MICRO environment variable when it starts. Each part,
+  separated by ";", is a set command without the word "set":
+      SET MICRO=tabsize 8;deadkeys off;encoding cp1252
+  Put that line in AUTOEXEC.BAT to make it apply every time.
+  In the variable, encoding sets the encoding of new files and of
+  ambiguous 8-bit files (for example, encoding cp1252 makes a text with
+  no MSX graphic codes open as a Windows text).
+
+-------------------------------------------------------------------------
+MESSAGES
+-------------------------------------------------------------------------
+
+Error messages:
+  Unknown command: X          there is no command X
+  Unknown option              unknown set option
+  Usage: ...                  missing arguments; shows the right format
+  Invalid line number         goto with something that is not a number,
+                              or 0
+  Invalid tabsize             tabsize outside 1 to 16
+  Encodings: ...              invalid encoding name
+  Syntax file not found: ...  there is no NAME.SYN in \MICRO\SYNTAX
+  Help file not found: ...    there is no NAME.HLP in \MICRO
+  File too large: ...         the file is over 65280 bytes of text
+  Save: ... / Open: ...       MSX-DOS error (disk full, write protected...)
+
+-------------------------------------------------------------------------
+SUMMARY
+-------------------------------------------------------------------------
+
+Commands:
+  save [NAME]   w [NAME]         save (with NAME: save as)
+  open NAME     o NAME           open
+  quit          q                quit
+  goto N        N                go to line N
+  replace 'search' 'value' [-a]  replace, asking (or all, with -a)
+  replaceall 'search' 'value'    replace all
+  set tabsize 1..16              set ruler on|off
+  set autoindent on|off          set fileformat dos|unix
+  set encoding msx|utf-8|cp1252|utf-16|utf-16be
+  set deadkeys on|off            set filetype NAME|off
+  help [commands|comandos]
