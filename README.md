@@ -23,6 +23,7 @@ em C + assembly Z80. Esta versão:
 
 | Caminho | Conteúdo |
 |---|---|
+| `VERSION`, `.github/workflows/release.yml` | Ao mudar o `VERSION` na `main`, o GitHub Actions publica o release `vVERSION` com `MICRO-VERSION-MSX.zip` (compilados) e o zip do código-fonte; as notas vêm de `docs/RELEASE-NOTES.md` |
 | `tools/mkdisk.sh` | Instala o editor numa imagem de disco do MSX-DOS 2 (`tools/mkdisk.sh DISCO.DSK`, requer mtools). A imagem de disco não está no repositório porque contém os arquivos de sistema do MSX-DOS 2 |
 | `dist/MICRO.COM` | O executável |
 | `dist/MICRO.HLP` | Texto da ajuda (`Ctrl-G` no editor e `HELP MICRO` no DOS) |

@@ -1,0 +1,25 @@
+MICRO 1.0 - text editor for MSX2 / MSX-DOS 2
+https://github.com/edugouget/MSX-Micro-Editor
+
+Requirements: MSX2 (V9938, 128 KB VRAM), MSX-DOS 2 or Nextor,
+memory mapper of 512 KB or more.
+
+Install: copy the MICRO directory to the root of your MSX-DOS 2 disk
+(\MICRO\MICRO.COM, \MICRO\SYNTAX\*.SYN ...) and add it to the PATH in
+AUTOEXEC.BAT, e.g.   path %1\utils;%1\micro
+Optionally copy MICRO.HLP to \HELP for the HELP command of COMMAND2.
+
+Run: MICRO [file]     Help: Ctrl-G     Commands: Ctrl-E, help commands
+
+----------------------------------------------------------------------
+Requisitos: MSX2 (V9938, 128 KB de VRAM), MSX-DOS 2 ou Nextor,
+memoria mapper de 512 KB ou mais.
+
+Instalacao: copie o diretorio MICRO para a raiz do disco do MSX-DOS 2
+e acrescente-o ao PATH no AUTOEXEC.BAT, por exemplo
+    path %1\utils;%1\micro
+Opcional: copie MICRO.HLP para \HELP (comando HELP do COMMAND2).
+
+Uso: MICRO [arquivo]   Ajuda: Ctrl-G   Comandos: Ctrl-E, help comandos
+
+MICRO.FNT is the C-BIOS font (BSD license, see MICRO\FONT.TXT).

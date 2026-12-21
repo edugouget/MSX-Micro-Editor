@@ -1,0 +1,45 @@
+# Publishes a release when VERSION changes on main (or when run by hand):
+# tag vVERSION with MICRO-VERSION-MSX.zip (the compiled editor from dist/
+# and syntax/) and MSX-Micro-Editor-VERSION-src.zip (the source tree).
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package
+        run: |
+          V=$(tr -d ' \r\n' < VERSION)
+          echo "V=$V" >> "$GITHUB_ENV"
+          mkdir -p pkg/MICRO/SYNTAX
+          cp dist/MICRO.COM dist/MICRO.HLP dist/COMANDOS.HLP dist/COMMANDS.HLP \
+             dist/MICRO.FNT dist/FONT.TXT pkg/MICRO/
+          cp syntax/*.SYN pkg/MICRO/SYNTAX/
+          cp dist/INSTALL.TXT pkg/
+          (cd pkg && zip -qr -X "../MICRO-$V-MSX.zip" INSTALL.TXT MICRO)
+          git archive --format=zip --prefix="MSX-Micro-Editor-$V/" \
+            -o "MSX-Micro-Editor-$V-src.zip" HEAD
+          unzip -l "MICRO-$V-MSX.zip"
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files="MICRO-$V-MSX.zip MSX-Micro-Editor-$V-src.zip"
+          if gh release view "v$V" > /dev/null 2>&1; then
+            gh release upload "v$V" $files --clobber
+          else
+            gh release create "v$V" --target "$GITHUB_SHA" --title "MICRO $V" \
+              --notes-file docs/RELEASE-NOTES.md $files
+          fi
