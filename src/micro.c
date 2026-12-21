@@ -1214,8 +1214,12 @@ static void draw_status(void)
     scpy(stat_last, t);
     clr_row(S_STATUS);
     put_str(1, t, S_STATUS);
-    scpy(t, "Ctrl-g: help  Ctrl-e: cmd ");
-    put_str(SW - slen(t), t, S_STATUS);
+    {   /* the key hint on the right, shortened so it never touches the left */
+        static const char *const hint[] = { "Ctrl-g: help  Ctrl-e: cmd ", "Ctrl-g: help " };
+        u16 l = slen(t) + 2, i;
+        for (i = 0; i < 2; i++)
+            if (l + slen(hint[i]) <= SW) { put_str(SW - slen(hint[i]), hint[i], S_STATUS); break; }
+    }
     draw_row(STATROW, rowc, STATROW * ROWB);
 }
 static void draw_msg(void)

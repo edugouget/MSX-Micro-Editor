@@ -19,6 +19,22 @@ em C + assembly Z80. Esta versão:
 * usa a **memória mapper** (no mínimo 512 KB) para o texto, a área de transferência,
   o undo, a ajuda e a cópia da tela.
 
+## Telas
+
+**Programa em C** com destaque de sintaxe: comentários, diretivas do
+pré-processador, palavras-chave, tipos, números e strings em cores diferentes.
+
+![Programa em C no MICRO](dist/screenshot-c.png)
+
+**Acentuação em português**: carta gravada no Bloco de Notas do Windows (Windows-1252),
+aberta no MICRO, com as maiúsculas acentuadas (Ê Í Ó Ú Â Ô Á) desenhadas pelo
+editor. A linha 22 foi digitada no MSX com as teclas mortas
+(`'a ~a ^e 'c ~o "u 'E ^O 'A`).
+
+![Texto com acentos em português no MICRO](dist/screenshot-acentos.png)
+
+*Capturas do emulador openMSX (SCREEN 7, 512×212), geradas por `emu/t27.tcl`.*
+
 ## Arquivos
 
 | Caminho | Conteúdo |
@@ -239,10 +255,8 @@ Na tela, caracteres Unicode que existem na fonte são mostrados com o glifo do M
 O teclado digita no charset do MSX, convertido para UTF-8 ao inserir. Busca e
 substituição funcionam com acentos em todas as codificações.
 
-![acentos](dist/screenshot-acentos.png)
-
-*Arquivo do Bloco de Notas (cp1252) aberto no MICRO; a linha 7 foi digitada com
-teclas mortas.*
+A captura no início deste README ("Telas") mostra um arquivo do Bloco de Notas
+aberto no MICRO.
 
 ## Detalhes técnicos
 
@@ -356,6 +370,8 @@ O ambiente de testes é `emu/harness7.tcl`:
 | `t19.tcl` | variável `MICRO` (`deadkeys off;encoding cp1252`) |
 | `t20.tcl` | mapper de 256 KB e 320 KB: recusado com mensagem |
 | `t21.tcl` | ajuda |
+| `t24.tcl`, `t25.tcl`, `t26.tcl` | `help comandos`/`help commands`, exemplos do manual |
+| `t27.tcl` | capturas do README (programa em C, carta com acentos) |
 | `perf3.tcl`, `perf4.tcl` | tempos |
 
 Exemplo: `emu/t.sh emu/t13.tcl`.
