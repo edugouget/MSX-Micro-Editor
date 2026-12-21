@@ -24,14 +24,14 @@ em C + assembly Z80. Esta versão:
 **Programa em C** com destaque de sintaxe: comentários, diretivas do
 pré-processador, palavras-chave, tipos, números e strings em cores diferentes.
 
-![Programa em C no MICRO](dist/screenshot-c.png)
+<p align="center"><img src="https://raw.githubusercontent.com/edugouget/MSX-Micro-Editor/main/dist/screenshot-c.png" alt="Programa em C no MICRO" width="768"></p>
 
 **Acentuação em português**: carta gravada no Bloco de Notas do Windows (Windows-1252),
 aberta no MICRO, com as maiúsculas acentuadas (Ê Í Ó Ú Â Ô Á) desenhadas pelo
 editor. A linha 22 foi digitada no MSX com as teclas mortas
 (`'a ~a ^e 'c ~o "u 'E ^O 'A`).
 
-![Texto com acentos em português no MICRO](dist/screenshot-acentos.png)
+<p align="center"><img src="https://raw.githubusercontent.com/edugouget/MSX-Micro-Editor/main/dist/screenshot-acentos.png" alt="Texto com acentos em português no MICRO" width="768"></p>
 
 *Capturas do emulador openMSX (SCREEN 7, 512×212), geradas por `emu/t27.tcl`.*
 
