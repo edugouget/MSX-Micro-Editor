@@ -202,7 +202,7 @@ special: org equ ...             especiais       (laranja)
 Comentários aparecem em verde-acinzentado e strings em azul-claro. Caracteres de
 controle e caracteres sem glifo no MSX aparecem como `?` em laranja.
 
-Cabem cerca de 2 KB de palavras-chave por sintaxe, por volta de 250 palavras.
+Cabem 1536 bytes de palavras-chave por sintaxe (cada palavra ocupa o tamanho + 4 bytes), cerca de 170 palavras de 5 letras; o excedente é ignorado.
 Comentários de bloco que atravessam várias linhas são acompanhados: o estado é
 guardado a cada 32 linhas.
 
