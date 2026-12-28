@@ -1,0 +1,28 @@
+# MICRO syntax file: pages of the MSX Digital Magazine
+# (MENU.TXT and the articles; github.com/edugouget/MSX-Digital-Magazine)
+#
+# The magazine's commands start a line with @. Here each command is a
+# keyword (wordchars makes @ part of a word), so only the command is
+# coloured and the prose around it is left alone.
+# Limits of MICRO's engine for this format:
+#  - ";" starts a comment only at the start of a MENU.TXT line, but prose
+#    uses ";" everywhere, so only commented-out commands (;@COLOR ...)
+#    are shown as comments.
+#  - "@ text" comments in articles cannot be told apart (a marker cannot
+#    contain a space); they stay plain text.
+#  - numbers are coloured everywhere, also in the prose.
+# "detect: txt" applies this to every .TXT file. For other texts use
+# "set filetype off"; or remove txt from detect and open the magazine
+# pages with "set filetype revista".
+filetype: revista
+detect: txt
+ignorecase: yes
+wordchars: @
+comment: ;@
+blockstring: @CODE @END
+# page structure and text placement (yellow)
+statement: @TITLE @HEADER @IMAGE @COLUMN @PAGE @TEXT @SUMMARY @LIST @WINDOW @FOLDER
+# settings (green)
+type: @COLOR @PALETTE @LANG @BOOKMARK @NUMBERS
+# buttons that run a program or open another article (orange)
+special: @BUTTON @LINK

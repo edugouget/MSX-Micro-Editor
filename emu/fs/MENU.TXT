@@ -1,0 +1,65 @@
+; Menu da revista. Linhas com ; são comentários.
+; Formato:  ARQUIVO.TXT  Título que aparece no índice
+; Idioma da interface da revista (rodapés, "Índice", avisos):
+; @LANG EN (inglês, o padrão), @LANG PT (português) ou @LANG ES (espanhol)
+@LANG EN
+;
+; Marcador: guarda no disquete (BOOKMARK.DAT) o artigo e a página da última
+; leitura; quando a revista é aberta de novo, ela volta para lá depois da capa.
+; Apague a linha para começar sempre pelo índice.
+@BOOKMARK
+;
+@TITLE MSX Revista Digital — Edição nº 1 — Dezembro de 2026
+;
+; Figura no menu: @IMAGE ARQUIVO.IMG x y  (x de 0 a 511, y de 0 a 211)
+@IMAGE MENU.IMG 288 44
+; Lista de artigos: @LIST x y largura (estreita para não cobrir a figura)
+@LIST 16 38 266
+;
+; Índice sem números: tire o ; da linha abaixo.
+;@NUMBERS OFF
+;
+; Textos sem link na tela do menu: @TEXT x y texto (até 5)
+@TEXT 26 150 Passe pelos artigos com as setas
+@TEXT 26 162 para ver o resumo de cada um.
+;
+; Janela de resumo: @WINDOW x y largura altura. Cada artigo ganha um
+; resumo com uma ou mais linhas @SUMMARY logo abaixo dele.
+; Itens sem @SUMMARY não mostram a janela.
+@WINDOW 288 158 216 40
+;
+; Cores do MENU (0 a 15, veja a tabela no README):  @COLOR ELEMENTO tinta fundo
+; Cada artigo tem as suas: escreva @COLOR/@PALETTE no começo do TXT dele.
+; Elementos: TEXT TITLE HEADER FOOTER MENU SELECTION CONTENTS WARNING CODE BUTTON SUMMARY BORDER
+; Tire o ; da frente para experimentar um tema escuro:
+;@COLOR TEXT       1 9
+;@COLOR MENU      12
+;@COLOR SELECTION  9 12
+;@COLOR CONTENTS  15
+;@COLOR TITLE      9 15
+;@COLOR BORDER     9
+; Mudar o tom de uma cor da paleta: @PALETTE cor R G B (0 a 7)
+;@PALETTE 9 0 0 2
+;
+; Pastas: @FOLDER NOME vale para as linhas seguintes (até o próximo @FOLDER).
+; Também dá para escrever o caminho direto: PASTA/ARQUIVO.TXT
+; @FOLDER sozinho (ou @FOLDER \) volta para a pasta da revista.
+@FOLDER ARTIGOS
+BEMVINDO.TXT  Bem-vindo à revista digital
+@SUMMARY Como navegar, imagens, programas e
+@SUMMARY links que levam de um artigo a outro.
+@FOLDER
+HISTORIA/HISTORIA.TXT  A história do MSX: do Japão ao Brasil
+@SUMMARY Do MSX1 de 1983 ao turbo R, passando pelo Expert e pelo Hotbit.
+@FOLDER ARTIGOS
+EDICAO.TXT    Como criar a sua própria edição
+@SUMMARY Os comandos do MENU.TXT e dos artigos, e as ferramentas do PC.
+ACENTOS.TXT   Teste de acentuação
+TECNICO.TXT   Programando o MSX em Assembly
+@SUMMARY Blocos de código em Z80 e botões que abrem programas.
+; Um arquivo .COM, .BAT ou .BAS no lugar do artigo vira um programa:
+@FOLDER PROGS
+HELLO.COM     Programa de exemplo (HELLO.COM)
+@SUMMARY Um .COM pequeno: a revista sai, roda o programa e volta.
+DEMO.BAS      Demonstração em BASIC
+@SUMMARY Um programa em MSX-BASIC aberto direto do índice.

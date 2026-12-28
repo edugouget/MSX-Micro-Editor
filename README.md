@@ -175,6 +175,7 @@ Arquivos incluídos:
 | `JS.SYN` | JavaScript / JSON | js json |
 | `MD.SYN` | Markdown | md |
 | `SYN.SYN` | os próprios arquivos `.SYN` | syn |
+| `REVISTA.SYN` | páginas da [Revista Digital para MSX](https://github.com/edugouget/MSX-Digital-Magazine) (`MENU.TXT` e artigos): comandos `@`, `;@` comentado, blocos `@CODE`…`@END` | txt |
 
 ### Formato de um `.SYN`
 
