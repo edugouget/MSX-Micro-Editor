@@ -64,7 +64,7 @@ Conteúdo do disco depois do `mkdisk.sh`:
 \MICRO\COMMANDS.HLP       o mesmo manual em inglês (help commands)
 \MICRO\MICRO.FNT          fonte internacional (opcional: sem ela usa a fonte da ROM)
 \MICRO\FONT.TXT           licença da fonte
-\MICRO\SYNTAX\*.SYN       arquivos de sintaxe (C, ASM, BAS, PAS, PY, BAT, JS, MD, SYN)
+\MICRO\SYNTAX\*.SYN       arquivos de sintaxe (C, ASM, BAS, PAS, PY, BAT, JS, MD, SYN, REVISTA)
 \HELP\MICRO.HLP           a mesma ajuda, para o comando HELP do COMMAND2
 \AUTOEXEC.BAT             acrescente %1\MICRO ao PATH (path %1\utils;%1\micro)
 ```
@@ -153,14 +153,9 @@ gráficos do MSX ser lido como Windows).
 
 ## Destaque de sintaxe
 
-A sintaxe é escolhida pela extensão do arquivo:
-
-1. o editor tenta `SYNTAX\<EXT>.SYN`;
-2. se não houver, percorre `SYNTAX\*.SYN` e usa o primeiro cuja linha `detect:`
-   contenha a extensão;
-3. `set filetype NOME` carrega `SYNTAX\NOME.SYN` à força, e `set filetype off` desliga.
-
-Ao salvar com outro nome, a sintaxe é escolhida de novo.
+A sintaxe é escolhida pela extensão do arquivo, a partir dos arquivos `.SYN` do
+diretório `\MICRO\SYNTAX` (veja [Formato de um `.SYN`](#formato-de-um-syn) para
+criar ou editar um).
 
 Arquivos incluídos:
 
@@ -179,33 +174,103 @@ Arquivos incluídos:
 
 ### Formato de um `.SYN`
 
-Um texto simples com linhas `chave: valor`. Linhas que começam com `#` são
-comentários. Uma chave pode se repetir, por exemplo várias linhas `statement:`.
+Um arquivo de sintaxe é um texto simples, com uma regra por linha no formato
+`chave: valor`, guardado em `\MICRO\SYNTAX\NOME.SYN` (nome no padrão 8.3).
 
-```
-filetype: c                      nome mostrado na barra de status
-detect: c h cpp                  extensões
-ignorecase: yes                  palavras-chave sem distinção de maiúsculas
-comment: //                      até 2 marcadores de comentário de linha (ex.: ' REM)
-block: /* */                     até 3 pares de comentário de bloco (abre fecha)
-blockstring: """ """             bloco colorido como string (multi-linha)
-string: "'                       delimitadores de string
-escape: \                        caractere de escape dentro de strings
-preproc: #                       linha que começa com este caractere = especial
-numberprefix: $&%                prefixos de números (ex.: $FF, &H1F)
-wordchars: $.                    caracteres extras permitidos em palavras
-statement: if else while ...     palavras-chave  (amarelo)
-type: int char ...               tipos           (verde)
-constant: NULL true ...          constantes      (magenta; números também)
-special: org equ ...             especiais       (laranja)
-```
+* O **primeiro `:`** separa a chave do valor, então o valor pode conter `:`.
+* O nome da chave não distingue maiúsculas e minúsculas; espaços em volta são ignorados.
+* Linhas que começam com `#` são comentários. Linhas vazias, sem `:` ou com uma
+  chave desconhecida são ignoradas sem aviso.
+* Uma chave pode se repetir (por exemplo, várias linhas `statement:`).
+* Fim de linha CR LF ou LF. Só os primeiros **4 KB** do arquivo são lidos.
+* Use **só ASCII** nos marcadores e nas palavras-chave: o texto fica em UTF-8 na
+  memória, então uma palavra acentuada gravada no conjunto do MSX nunca casaria.
 
-Comentários aparecem em verde-acinzentado e strings em azul-claro. Caracteres de
+#### Chaves
+
+| Chave | Limite | O que faz |
+|---|---|---|
+| `filetype:` | 11 caracteres | nome mostrado no status (`ft:`); sem ele, `text` |
+| `detect:` | extensões de até 7 caracteres, separadas por espaço | extensões que usam esta sintaxe (sem distinção de maiúsculas) |
+| `ignorecase: yes` | — | palavras-chave e marcadores sem distinção de maiúsculas |
+| `comment:` | 2 marcadores, até 5 caracteres cada | comentário até o fim da linha (`//`, `;`, `'`). Um marcador que começa com letra (`REM`) só vale como palavra inteira: `REMARK` não é comentário |
+| `block:` | até 5 caracteres por marcador | par abre/fecha de comentário de bloco, pode atravessar linhas (`/* */`) |
+| `blockstring:` | até 5 caracteres por marcador | igual ao `block:`, mas na cor de string (`""" """`) |
+| `string:` | um caractere por delimitador | cada caractere abre uma string, que fecha no mesmo caractere ou no fim da linha (strings não atravessam linhas) |
+| `escape:` | 1 caractere | dentro de uma string, faz o caractere seguinte não fechar a string (`\`) |
+| `preproc:` | 1 caractere | linha cujo primeiro caractere não branco é esse fica inteira na cor especial (`#include`) |
+| `numberprefix:` | um caractere por prefixo | caracteres que iniciam um número quando seguidos de letra ou dígito (`$FF`, `&H1F`) |
+| `wordchars:` | um caractere por item | caracteres extras aceitos em palavras (`$` para `A$`, `.` para `.org`, `@` para `@TITLE`) |
+| `statement:` | — | palavras-chave em **amarelo** |
+| `type:` | — | palavras-chave em **verde** |
+| `constant:` | — | palavras-chave em **magenta** (os números também usam essa cor) |
+| `special:` | — | palavras-chave em **laranja** |
+
+`block:` e `blockstring:` somam **no máximo 3 pares**. Comentários aparecem em
+verde-acinzentado e strings em azul-claro; as cores são fixas. Caracteres de
 controle e caracteres sem glifo no MSX aparecem como `?` em laranja.
 
-Cabem 1536 bytes de palavras-chave por sintaxe (cada palavra ocupa o tamanho + 4 bytes), cerca de 170 palavras de 5 letras; o excedente é ignorado.
-Comentários de bloco que atravessam várias linhas são acompanhados: o estado é
-guardado a cada 32 linhas.
+#### Como a sintaxe é escolhida
+
+1. Ao abrir um arquivo, o editor tenta `SYNTAX\<EXT>.SYN` (por exemplo, `C.SYN` para `.C`).
+2. Se esse arquivo não existir, ou se o `detect:` dele não listar a extensão,
+   percorre `SYNTAX\*.SYN` e usa o primeiro cujo `detect:` liste a extensão.
+3. `set filetype NOME` carrega `NOME.SYN` sem olhar o `detect:`; `set filetype off` desliga.
+
+O `detect:` precisa conter a extensão **mesmo no arquivo com o nome dela**: um
+`XYZ.SYN` sem `xyz` no `detect:` é ignorado. Ao salvar com outro nome, a sintaxe
+é escolhida de novo.
+
+#### Cuidados
+
+1. **`ignorecase:` antes das palavras-chave.** As palavras são convertidas para
+   minúsculas no momento em que são lidas; com `ignorecase: yes` depois delas, as
+   escritas em maiúsculas nunca casam.
+2. **Até 1536 bytes de palavras-chave por sintaxe.** Cada palavra ocupa o seu
+   tamanho + 4 bytes (cerca de 170 palavras de 5 letras); o excedente e as palavras
+   com mais de 31 caracteres são ignorados sem aviso. O maior arquivo incluído,
+   `BAS.SYN`, usa 1263 bytes.
+3. **Não repita uma palavra em duas classes:** vale a última definição.
+4. **O que é uma palavra:** uma letra, `_` ou caractere ≥ 80h, seguida de letras,
+   dígitos e `_`, mais o que estiver em `wordchars:`. Por isso o BASIC precisa de
+   `wordchars: $` para reconhecer `LEFT$`.
+5. **Ordem de prioridade numa linha:** bloco que continua da linha anterior; linha
+   de `preproc`; depois, da esquerda para a direita, abertura de bloco, comentário
+   de linha, string, número e palavra. Uma linha de `preproc` não abre bloco.
+6. **Linhas longas:** só os primeiros 320 bytes de uma linha são coloridos (é o que
+   aparece na tela). Comentários de bloco que atravessam várias linhas são
+   acompanhados; o estado é guardado a cada 32 linhas.
+
+#### Testar e recarregar
+
+* O `.SYN` pode ser editado no próprio MICRO (ele tem a sua sintaxe, `SYN.SYN`).
+* Depois de gravar, volte ao arquivo de teste e use `set filetype NOME`: a sintaxe
+  é recarregada sem sair do editor.
+* **Arquivo `.SYN` novo ou `detect:` alterado:** na primeira vez que uma extensão
+  não acha sintaxe, o editor guarda um índice das linhas `detect:`, que vale até
+  sair do MICRO. Depois de criar um arquivo ou mudar um `detect:`, saia e entre
+  de novo, ou use `set filetype`.
+* `Syntax file not found: ...` quer dizer que não há `NOME.SYN` em `\MICRO\SYNTAX`.
+
+#### Exemplo
+
+```
+# Lua
+filetype: lua
+detect: lua
+comment: --
+block: --[[ ]]
+string: "'
+escape: \
+statement: if then else elseif end for while do repeat until function local return break in and or not
+constant: nil true false
+type: print pairs ipairs table string math
+```
+
+A ordem das linhas não importa aqui: a abertura de bloco é testada antes do
+comentário de linha, então `--[[` abre o bloco e `--` sozinho é comentário. O
+`REVISTA.SYN` incluído é outro exemplo comentado, para um formato com comandos
+`@`.
 
 ## Codificação: UTF-8, Windows, UTF-16 e caracteres do MSX
 
